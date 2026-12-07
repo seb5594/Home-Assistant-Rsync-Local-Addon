@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/static/v1?label=image%20pulls&amp;message=32&amp;color=1877A5&amp;style=for-the-badge" alt="image pulls" height="28"><br>
   <img src="https://img.shields.io/static/v1?label=stage&amp;message=stable&amp;color=2F855A&amp;style=flat" alt="stage" height="20">
   <img src="https://img.shields.io/static/v1?label=arch%20%26%20size&amp;message=amd64%2021.1%20%C2%B7%20aarch64%2021.5%20%C2%B7%20armv7%2019.2%20%C2%B7%20armhf%2020.2%20%C2%B7%20i386%2021.1%20MiB&amp;color=157F71&amp;style=flat" alt="arch &amp; size" height="20">
-  <a href="https://github.com/seb5594/home-assistant-base-multi-arch"><img src="https://img.shields.io/static/v1?label=base%20image&amp;message=3.24-2026.11.1&amp;color=1877A5&amp;style=flat" alt="base image" height="20"></a>
+  <a href="https://github.com/seb5594/home-assistant-base-multi-arch"><img src="https://img.shields.io/static/v1?label=base%20image&amp;message=3.25&amp;color=1877A5&amp;style=flat" alt="base image" height="20"></a>
   <img src="https://img.shields.io/static/v1?label=mounts%20%28read-only%29&amp;message=app%20configs%20%C2%B7%20backup%20%C2%B7%20config%20%C2%B7%20local%20apps%20%C2%B7%20media%20%C2%B7%20share%20%C2%B7%20ssl&amp;color=157F71&amp;style=flat" alt="mounts (read-only)" height="20">
   <img src="https://img.shields.io/static/v1?label=local%20disks&amp;message=attached&amp;color=1877A5&amp;style=flat" alt="local disks" height="20">
   <img src="https://img.shields.io/static/v1?label=privileged&amp;message=SYS_ADMIN&amp;color=B45309&amp;style=flat" alt="privileged" height="20">
@@ -50,7 +50,7 @@ Each start syncs files once and exits. Subsequent runs copy changes. There is no
 
 ## What the badges mean
 
-Architecture, mount, and capability badges come from `rsync-local/config.yaml`. Folders are mounted read-only; the app only reads them and writes to the attached drive. It has no ingress interface. All five architectures use the personal Home Assistant multi-architecture base on Alpine 3.24 and share one image tag.
+Architecture, mount, and capability badges come from `rsync-local/config.yaml`. Folders are mounted read-only; the app only reads them and writes to the attached drive. It has no ingress interface. All five architectures use the personal Home Assistant multi-architecture base on Alpine 3.25 and share one image tag.
 
 Image size and runtime test count come from the CI build and are updated with every release run. The pull counter reads the public GHCR package page. None of these can count local builds, USB backups, or Home Assistant installations, and GitHub does not report download countries.
 
