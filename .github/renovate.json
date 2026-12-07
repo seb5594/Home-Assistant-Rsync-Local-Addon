@@ -61,7 +61,7 @@
       "matchPackageNames": [
         "ghcr.io/seb5594/home-assistant-base"
       ],
-      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)-(?<patch>\\d{4})\\.(?<build>\\d{1,2})\\.(?<revision>\\d+)$",
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)$",
       "pinDigests": false
     },
     {
@@ -88,7 +88,7 @@
       "matchPackageNames": [
         "ghcr.io/seb5594/home-assistant-base-python"
       ],
-      "versioning": "regex:^(?<compatibility>\\d+\\.\\d+)-alpine(?<major>\\d+)\\.(?<minor>\\d+)-(?<patch>\\d{4})\\.(?<build>\\d{1,2})\\.(?<revision>\\d+)$",
+      "versioning": "regex:^(?<compatibility>\\d+\\.\\d+-alpine)(?<major>\\d+)\\.(?<minor>\\d+)$",
       "pinDigests": false
     },
     {
