@@ -21,19 +21,22 @@ permissions:
 
 jobs:
   pipeline:
+    # Keep credentials in the owning repository; never expose them to fork pull requests.
     # Repository secrets are not passed to untrusted fork pull requests.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
+      # Check out the project without retaining Git credentials in the working tree.
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      # Reuse the shared engine instead of duplicating workflow code in every project.
       - uses: actions/checkout@v7
         with:
           repository: seb5594/hass-workflows
           ref: main
-          token: ${{ secrets.ORCHESTRATION_PAT }}
+          token: ${{ secrets.ORCHESTRATION_PAT || github.token }}
           path: .engine
           persist-credentials: false
       - uses: ./.engine/.actions/project

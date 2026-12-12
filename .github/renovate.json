@@ -61,7 +61,7 @@
       "matchPackageNames": [
         "ghcr.io/seb5594/home-assistant-base"
       ],
-      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)$",
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)-(?<patch>\\d{4})\\.(?<build>\\d{1,2})\\.(?<revision>\\d+)$",
       "pinDigests": false
     },
     {
@@ -88,8 +88,19 @@
       "matchPackageNames": [
         "ghcr.io/seb5594/home-assistant-base-python"
       ],
-      "versioning": "regex:^(?<compatibility>\\d+\\.\\d+-alpine)(?<major>\\d+)\\.(?<minor>\\d+)$",
+      "versioning": "regex:^(?<compatibility>\\d+\\.\\d+)-alpine(?<major>\\d+)\\.(?<minor>\\d+)-(?<patch>\\d{4})\\.(?<build>\\d{1,2})\\.(?<revision>\\d+)$",
       "pinDigests": false
+    },
+    {
+      "description": "NPMplus releases are dated tags such as 2026-11-18-r1; develop, beta, caddy and latest are not releases",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "zoeyvid/npmplus",
+        "docker.io/zoeyvid/npmplus"
+      ],
+      "versioning": "regex:^(?<major>\\d{4})-(?<minor>\\d{2})-(?<patch>\\d{2})-r(?<build>\\d+)$"
     },
     {
       "description": "Update this base through the shared regex manager for Dockerfiles and project metadata",
