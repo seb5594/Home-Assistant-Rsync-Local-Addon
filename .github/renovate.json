@@ -10,12 +10,13 @@
   "labels": [
     "dependencies"
   ],
-  "branchPrefix": "feature/",
+  "branchPrefix": "renovate/",
   "baseBranchPatterns": [
     "$default"
   ],
   "commitMessagePrefix": "chore(deps):",
   "dependencyDashboard": {
+    "autoclose": true,
     "enabled": true
   },
   "packageRules": [
