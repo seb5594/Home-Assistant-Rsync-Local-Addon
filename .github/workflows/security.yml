@@ -1,0 +1,69 @@
+name: Security
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+  schedule:
+    - cron: '17 4 * * *' # Daily: vulnerabilities become known after a release.
+    - cron: '47 4 * * 1' # Weekly: CodeQL learns new patterns less often.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}-${{ github.event.schedule }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: Security audit
+    # Keep credentials in the owning repository; never expose them to fork pull requests.
+    # Repository secrets are not passed to untrusted fork pull requests.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Check out the project without retaining Git credentials in the working tree.
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          persist-credentials: false
+      # Reuse the shared engine instead of duplicating workflow code in every project.
+      - uses: actions/checkout@v7
+        with:
+          repository: seb5594/hass-workflows
+          ref: main
+          token: ${{ secrets.ORCHESTRATION_PAT || github.token }}
+          path: .engine
+          persist-credentials: false
+      - uses: ./.engine/.actions/security-audit
+
+  codeql:
+    name: CodeQL (${{ matrix.language }})
+    # GitHub offers code scanning to public repositories only, unless it is paid for.
+    if: github.event.repository.private == false && github.event.schedule != '17 4 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [actions]
+    steps:
+      # Check out the project without retaining Git credentials in the working tree.
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          queries: security-extended
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:${{ matrix.language }}

@@ -5,6 +5,9 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # Malicious releases are usually noticed within days.
+    cooldown:
+      default-days: 7
     groups:
       github-actions:
         dependency-type: production
