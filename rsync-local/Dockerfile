@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/seb5594/home-assistant-base:3.25
+ARG BUILD_FROM=ghcr.io/seb5594/home-assistant-base:3.25-2026.12.0
 
 FROM ${BUILD_FROM}
 
@@ -7,7 +7,7 @@ RUN apk add --no-cache rsync coreutils \
     && ln -s /addons /local_apps \
     && ln -s /addons /local_addons
 
-ARG BUILD_VERSION=1.75.1
+ARG BUILD_VERSION=1.75.2
 LABEL io.hass.version="${BUILD_VERSION}" \
     io.hass.type="addon" \
     org.opencontainers.image.title="Home Assistant App: Rsync Local" \

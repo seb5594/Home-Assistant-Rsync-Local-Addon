@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.75.2
+
+- Rebuild on the personal Home Assistant base release 2026.12.0, using Alpine 3.25 on all five supported architectures.
+- Keep existing application configuration and architecture support unchanged.
+
 ## 1.75.1
 
 - Use the personal Home Assistant base release 2026.11.0 on all supported architectures.
